@@ -12,7 +12,17 @@ function kiosk_expect( $condition, $message ) {
 }
 
 function kiosk_page( $path ) {
-	$html = file_get_contents( KIOSK_TEST_BASE . $path );
+	// One Playground worker serves every request; a slow first render is not a
+	// failure, so allow a long timeout and a few attempts before giving up.
+	$context = stream_context_create( array( 'http' => array( 'timeout' => 120 ) ) );
+	$html    = false;
+	for ( $attempt = 1; $attempt <= 3 && ! is_string( $html ); $attempt++ ) {
+		$html = @file_get_contents( KIOSK_TEST_BASE . $path, false, $context );
+		if ( ! is_string( $html ) && $attempt < 3 ) {
+			fwrite( STDERR, "Retrying $path (attempt $attempt failed).\n" );
+			sleep( 5 );
+		}
+	}
 	kiosk_expect( is_string( $html ), "Cannot load $path." );
 	$document = new DOMDocument();
 	$document->loadHTML( '<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET );

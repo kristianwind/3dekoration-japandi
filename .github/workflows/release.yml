@@ -39,6 +39,14 @@ jobs:
             --mount=./dist:/packages --mount=./tests:/fixtures --blueprint=tests/catalog-blueprint.json > "$RUNNER_TEMP/catalog-server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
+          # Vent til serveren selv melder klar. Uden dette ramte testen serveren,
+          # mens dens ene worker stadig kørte blueprintet, og fejlede tilfældigt.
+          for i in $(seq 1 150); do
+            grep -q 'Ready!' "$RUNNER_TEMP/catalog-server.log" && break
+            kill -0 "$server" 2>/dev/null || { cat "$RUNNER_TEMP/catalog-server.log"; exit 1; }
+            sleep 2
+          done
+          grep -q 'Ready!' "$RUNNER_TEMP/catalog-server.log" || { echo "Serveren blev ikke klar."; cat "$RUNNER_TEMP/catalog-server.log"; exit 1; }
           php tests/catalog-http.php || { cat "$RUNNER_TEMP/catalog-server.log"; exit 1; }
 
   release:
