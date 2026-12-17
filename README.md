@@ -7,7 +7,7 @@ Et WordPress-child-tema til [3dekoration.dk](https://3dekoration.dk/) og butikke
 ## Installation
 
 1. Behold **Twenty Twenty-Four** installeret. Temaet kræver WordPress 6.6 eller nyere og PHP 7.4 eller nyere. Brug butikkens eksisterende WooCommerce-installation.
-2. Hent **3dekoration-japandi.zip** under *Assets* i [seneste release](https://github.com/kw-aficionado/3dekoration-japandi/releases/latest).
+2. Hent **3dekoration-japandi.zip** under *Assets* i [seneste release](https://github.com/kristianwind/3dekoration-japandi/releases/latest).
 3. Åbn **Udseende → Temaer → Tilføj nyt tema → Upload tema**. Vælg ZIP-filen, installér og aktivér **3Dekoration Japandi**.
 4. Til den første gennemgang kan du aktivere temaet på en stagingkopi af butikken. Så vises også de gemte sidehoveder, sidefødder og butiksskabeloner. WordPress’ forhåndsvisning før første aktivering kan vise grundtemaets standarddele.
 

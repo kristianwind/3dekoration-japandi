@@ -7,7 +7,7 @@ namespace Tredekoration\Japandi\Updates;
 defined( 'ABSPATH' ) || exit;
 
 const SLUG = '3dekoration-japandi';
-const REPO = 'kw-aficionado/3dekoration-japandi';
+const REPO = 'kristianwind/3dekoration-japandi';
 const API  = 'https://api.github.com/repos/' . REPO . '/releases/';
 const WEB  = 'https://github.com/' . REPO;
 const USER_AGENT = '3Dekoration-Japandi-Updater';
